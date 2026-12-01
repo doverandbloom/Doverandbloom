@@ -383,6 +383,7 @@
     if (!btn || btn.disabled) return;
     const p = CATALOG[btn.dataset.product];
     if (!p) return;
+    if (p.soldOut) { showToast(`${p.name} is sold out for now`); return; }
     if (needsBooking(p) || p.kind === "class") openBooking(btn.dataset.product, btn.dataset.date);
     else {
       // a quantity dropdown next to the button (e.g. dahlia tuber pages)
@@ -412,14 +413,16 @@
   const fmt = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }); };
   // "8:00 – 10:00 am" / "5:30 pm" → minutes after midnight of the start time
   const startMin = (t) => { const m = t.match(/(\d+):(\d+)\s*(?:–[^ap]*)?(am|pm)?/i); const ap = (t.match(/(am|pm)/i) || [])[1]; let h = +m[1] % 12; if (/pm/i.test(m[3] || ap) && !(/am/i.test(m[3] || "") )) h += 12; return h * 60 + +m[2]; };
-  const bookId = (k) => Object.keys(CATALOG).find((id) => CATALOG[id].series === k && CATALOG[id].spots === 1);
+  // the 1-person ticket for a series, or its only ticket (Date Night is sold per couple)
+  const bookId = (k) => { const ids = Object.keys(CATALOG).filter((id) => CATALOG[id].series === k); return ids.find((id) => CATALOG[id].spots === 1) || ids[0]; };
   const month = (iso) => { const [y, m] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" }); };
   const renderList = (box, list, avail) => {
     const rows = list.flatMap((k) => seriesDates(k).map((d) => ({ k, d }))).filter((r) => r.d >= today)
       .sort((a, b) => (a.d !== b.d ? (a.d < b.d ? -1 : 1) : startMin(SCH[a.k].time) - startMin(SCH[b.k].time)));
     let cur = "";
     box.innerHTML = rows.map(({ k, d }) => {
-      const n = avail && avail[k] ? avail[k][d] : null;
+      const off = CATALOG[bookId(k)]?.soldOut;
+      const n = off ? 0 : avail && avail[k] ? avail[k][d] : null;
       const sold = n != null && n <= 0;
       const spots = n == null ? "" : sold ? "Sold out" : n <= 5 ? `Only ${n} left` : `${n} spots left`;
       const head = month(d) !== cur ? `<h4 class="sched-month">${(cur = month(d))}</h4>` : "";
@@ -438,7 +441,7 @@
     const k = list[0];
     const id = bookId(k);
     const days = seriesDates(k).filter((d) => d >= today);
-    const left = (d) => (avail && avail[k] ? avail[k][d] : null);
+    const left = (d) => (CATALOG[id]?.soldOut ? 0 : avail && avail[k] ? avail[k][d] : null);
     const prev = box.querySelector("select")?.value;
     const firstOpen = days.find((d) => !(left(d) != null && left(d) <= 0));
     const chosen = prev && days.includes(prev) && !(left(prev) != null && left(prev) <= 0) ? prev : firstOpen;

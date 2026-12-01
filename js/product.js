@@ -64,6 +64,7 @@
     const sched = S.schedules[p.series];
     const dates = seriesDates(p.series).filter((d) => d >= today);
     if (!dates.length) return `<p class="pp-note">All dates for this season have passed.</p>`;
+    if (p.soldOut) return `<p class="pp-note">This one is sold out for now. Join our newsletter to hear when new dates open.</p>`;
     return `<h3 class="tv-h">Upcoming dates</h3>
       <p class="pp-note">${esc(sched.time)}${sched.capacity ? ` · limited to ${sched.capacity} ${p.series === "upick" ? "tickets" : "people"} per date` : ""}. Choose a date to book.</p>
       <div class="pp-dates" data-series="${p.series}">${dates.map((d) => `<button type="button" class="pp-date" data-product="${esc(id)}" data-date="${d}"><b>${prettyDate(d)}</b><span class="pp-left"></span></button>`).join("")}</div>`;

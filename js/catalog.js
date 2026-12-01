@@ -325,57 +325,57 @@ const CATALOG = {
 
   // ---------- Recurring events (date chosen from a schedule above) ----------
   // `spots` = how many of a date's capacity one purchase uses
-  "upick-jar":          { name: "U-Pick Ticket (1 person)",                 price: 6500,  kind: "series", series: "upick",     onSite: true, spots: 1 },
-  "upick-plus-one":     { name: "U-Pick Plus-One Bundle (2 people)",        price: 11000, kind: "series", series: "upick",     onSite: true, spots: 2 },
-  "happyhour-single":   { name: "Flower Happy Hour (1 person)",        price: 6500,  kind: "series", series: "happyhour", onSite: true, spots: 1 },
-  "happyhour-plus-one": { name: "Flower Happy Hour Plus-One (2 people)", price: 11000, kind: "series", series: "happyhour", onSite: true, spots: 2 },
-  "datenight-couple":   { name: "Friday Flower Date Night (per couple)",  price: 11000, kind: "series", series: "datenight", onSite: true, spots: 2, unit: "couple" },
-  "bouquet-class":      { hidden: true, name: "Bouquet Making Class",                     price: 9500,  kind: "series", series: "bouquet",   onSite: true, spots: 1 },
-  "suncatcher-class":   { hidden: true, name: "DIY Suncatcher Class",                     price: 6500,  kind: "series", series: "suncatcher", onSite: true, spots: 1 },
-  "pumpkin-class":      { hidden: true, name: "Pumpkin Decorating Class",                 price: 7500,  kind: "series", series: "pumpkin",   onSite: true, spots: 1 },
-  "wreath-class":       { hidden: true, name: "Wreath Making Class",                      price: 9500,  kind: "series", series: "wreath",    onSite: true, spots: 1 },
-  "christmas-wreath-class": { hidden: true, name: "Christmas Wreath Making Class",        price: 11000, kind: "series", series: "christmaswreath", onSite: true, spots: 1 },
-  "bloom-breathe":      { hidden: true, name: "Bloom & Breathe (yoga + bouquets)",        price: 8500,  kind: "series", series: "breathe",   onSite: true, spots: 1 },
-  "brunch-blooms":      { name: "Brunch & Blooms",                          price: 9500,  kind: "series", series: "brunch",    onSite: true, spots: 1 },
+  "upick-jar":          { name: "U-Pick Ticket (1 person)",                 price: 6500,  kind: "series", series: "upick",     onSite: true, spots: 1, soldOut: true },
+  "upick-plus-one":     { name: "U-Pick Plus-One Bundle (2 people)",        price: 11000, kind: "series", series: "upick",     onSite: true, spots: 2, soldOut: true },
+  "happyhour-single":   { name: "Flower Happy Hour (1 person)",        price: 6500,  kind: "series", series: "happyhour", onSite: true, spots: 1, soldOut: true },
+  "happyhour-plus-one": { name: "Flower Happy Hour Plus-One (2 people)", price: 11000, kind: "series", series: "happyhour", onSite: true, spots: 2, soldOut: true },
+  "datenight-couple":   { name: "Friday Flower Date Night (per couple)",  price: 11000, kind: "series", series: "datenight", onSite: true, spots: 2, unit: "couple", soldOut: true },
+  "bouquet-class":      { hidden: true, name: "Bouquet Making Class",                     price: 9500,  kind: "series", series: "bouquet",   onSite: true, spots: 1, soldOut: true },
+  "suncatcher-class":   { hidden: true, name: "DIY Suncatcher Class",                     price: 6500,  kind: "series", series: "suncatcher", onSite: true, spots: 1, soldOut: true },
+  "pumpkin-class":      { hidden: true, name: "Pumpkin Decorating Class",                 price: 7500,  kind: "series", series: "pumpkin",   onSite: true, spots: 1, soldOut: true },
+  "wreath-class":       { hidden: true, name: "Wreath Making Class",                      price: 9500,  kind: "series", series: "wreath",    onSite: true, spots: 1, soldOut: true },
+  "christmas-wreath-class": { hidden: true, name: "Christmas Wreath Making Class",        price: 11000, kind: "series", series: "christmaswreath", onSite: true, spots: 1, soldOut: true },
+  "bloom-breathe":      { hidden: true, name: "Bloom & Breathe (yoga + bouquets)",        price: 8500,  kind: "series", series: "breathe",   onSite: true, spots: 1, soldOut: true },
+  "brunch-blooms":      { name: "Brunch & Blooms",                          price: 9500,  kind: "series", series: "brunch",    onSite: true, spots: 1, soldOut: true },
 
   // ---------- Flower CSA (recurring subscriptions) ----------
-  "csa-weekly":   { name: "Flower CSA: Weekly",         price: 4000, kind: "subscription", group: "csa", interval: "week",  intervalCount: 1, per: "week" },
-  "csa-biweekly": { name: "Flower CSA: Every Two Weeks", price: 4000, kind: "subscription", group: "csa", interval: "week",  intervalCount: 2, per: "2 weeks" },
-  "csa-monthly":  { name: "Flower CSA: Monthly",        price: 4000, kind: "subscription", group: "csa", interval: "month", intervalCount: 1, per: "month" },
+  "csa-weekly":   { name: "Flower CSA: Weekly",         price: 4000, kind: "subscription", group: "csa", interval: "week",  intervalCount: 1, per: "week", soldOut: true },
+  "csa-biweekly": { name: "Flower CSA: Every Two Weeks", price: 4000, kind: "subscription", group: "csa", interval: "week",  intervalCount: 2, per: "2 weeks", soldOut: true },
+  "csa-monthly":  { name: "Flower CSA: Monthly",        price: 4000, kind: "subscription", group: "csa", interval: "month", intervalCount: 1, per: "month", soldOut: true },
 
   // ---------- Bulk flower buckets (farm pickup on a chosen Friday) ----------
-  "bulk-seasonal":  { name: "Bulk Bucket: Seasonal Mix (~50 stems)",      price: 12000,  kind: "pickup", palette: true },
-  "bulk-dahlia":    { name: "Bulk Bucket: Dahlias (~40 stems)",           price: 16500, kind: "pickup", palette: true, availableFrom: "2027-08-01" },
-  "bulk-foliage":   { name: "Bulk Bucket: Foliage & Fillers (~60 stems)", price: 6500,  kind: "pickup" },
-  "bulk-diy-event": { name: "DIY Event Package (5 buckets)",              price: 42500, kind: "pickup", palette: true },
+  "bulk-seasonal":  { name: "Bulk Bucket: Seasonal Mix (~50 stems)",      price: 12000,  kind: "pickup", palette: true, soldOut: true },
+  "bulk-dahlia":    { name: "Bulk Bucket: Dahlias (~40 stems)",           price: 16500, kind: "pickup", palette: true, availableFrom: "2027-08-01", soldOut: true },
+  "bulk-foliage":   { name: "Bulk Bucket: Foliage & Fillers (~60 stems)", price: 6500,  kind: "pickup", soldOut: true },
+  "bulk-diy-event": { name: "DIY Event Package (5 buckets)",              price: 42500, kind: "pickup", palette: true, soldOut: true },
 
   // ---------- Events ----------
-  "event-pollinator-week": { name: "Pollinator Week Open Farm",      price: 500,   kind: "series", series: "pollinatorweek", onSite: true, spots: 1 },
-  "event-dahlia-days":     { name: "Dahlia Days",                    price: 1000,  kind: "series", series: "dahliadays",     onSite: true, spots: 1 },
-  "event-field-supper":    { name: "Long-Table Supper in the Field", price: 12500, kind: "series", series: "fieldsupper",    onSite: true, spots: 1, adultsOnly: true },
+  "event-pollinator-week": { name: "Pollinator Week Open Farm",      price: 500,   kind: "series", series: "pollinatorweek", onSite: true, spots: 1, soldOut: true },
+  "event-dahlia-days":     { name: "Dahlia Days",                    price: 1000,  kind: "series", series: "dahliadays",     onSite: true, spots: 1, soldOut: true },
+  "event-field-supper":    { name: "Long-Table Supper in the Field", price: 12500, kind: "series", series: "fieldsupper",    onSite: true, spots: 1, adultsOnly: true, soldOut: true },
 
   // ---------- Plants & seeds ----------
-  "seed-snapdragon":   { hidden: true, name: "Snapdragon Seed Mix",                 price: 500,  kind: "product", group: "seed" },
-  "seed-strawflower":  { hidden: true, name: "Strawflower 'Apricot Mix' Seed",      price: 500,  kind: "product", group: "seed" },
-  "seed-pollinator":   { hidden: true, name: "Front Range Pollinator Seed Blend",   price: 1400, kind: "product", group: "seed" },
-  "plant-native-flat": { hidden: true, name: "Native Plant Starter Flat (pickup)",  price: 4200, kind: "product", group: "plant", pickup: true },
-  "plant-seedlings":   { hidden: true, name: "Cut-Flower Seedling Six-Pack (pickup)", price: 1800, kind: "product", group: "plant", pickup: true },
-  "plant-phenomenal-lavender": { hidden: true, name: "Phenomenal Lavender (2.5\" pot, pickup)", price: 1200, kind: "product", group: "plant", pickup: true },
-  "plant-milkweed": { hidden: true, name: "Milkweed (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true },
-  "plant-agastache": { hidden: true, name: "Agastache (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true },
-  "plant-nepeta": { hidden: true, name: "Nepeta (Catmint) (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true },
-  "plant-rudbeckia": { hidden: true, name: "Rudbeckia (Black-Eyed Susan) (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true },
+  "seed-snapdragon":   { hidden: true, name: "Snapdragon Seed Mix",                 price: 500,  kind: "product", group: "seed", soldOut: true },
+  "seed-strawflower":  { hidden: true, name: "Strawflower 'Apricot Mix' Seed",      price: 500,  kind: "product", group: "seed", soldOut: true },
+  "seed-pollinator":   { hidden: true, name: "Front Range Pollinator Seed Blend",   price: 1400, kind: "product", group: "seed", soldOut: true },
+  "plant-native-flat": { hidden: true, name: "Native Plant Starter Flat (pickup)",  price: 4200, kind: "product", group: "plant", pickup: true, soldOut: true },
+  "plant-seedlings":   { hidden: true, name: "Cut-Flower Seedling Six-Pack (pickup)", price: 1800, kind: "product", group: "plant", pickup: true, soldOut: true },
+  "plant-phenomenal-lavender": { hidden: true, name: "Phenomenal Lavender (2.5\" pot, pickup)", price: 1200, kind: "product", group: "plant", pickup: true, soldOut: true },
+  "plant-milkweed": { hidden: true, name: "Milkweed (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true, soldOut: true },
+  "plant-agastache": { hidden: true, name: "Agastache (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true, soldOut: true },
+  "plant-nepeta": { hidden: true, name: "Nepeta (Catmint) (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true, soldOut: true },
+  "plant-rudbeckia": { hidden: true, name: "Rudbeckia (Black-Eyed Susan) (2.5\" pot, pickup)", price: 800, kind: "product", group: "plant", pickup: true, soldOut: true },
 
   // ---------- Classes & webinars ----------
-  "class-tuber-dividing": { hidden: true, name: "Dahlia Tuber Dividing Workshop", price: 6500, kind: "class", onSite: true, date: "2027-03-13", time: "10:00 am – 12:00 pm" },
+  "class-tuber-dividing": { hidden: true, name: "Dahlia Tuber Dividing Workshop", price: 6500, kind: "class", onSite: true, date: "2027-03-13", time: "10:00 am – 12:00 pm", soldOut: true },
   // On-demand video classes: bought once, streamed or downloaded any time.
   // The video links live in Netlify environment variables (see README), never in this file.
-  "ondemand-regenerative": { hidden: true, name: "On-Demand Class: What Is Regenerative Farming and How to Implement It in Your Own Garden", price: 3000, kind: "ondemand", length: "90 min" },
-  "ondemand-compost":      { hidden: true, name: "On-Demand Class: How to Build and Make Compost", price: 3000, kind: "ondemand", length: "75 min" },
-  "ondemand-soil":         { hidden: true, name: "On-Demand Class: How to Amend Soil", price: 3000, kind: "ondemand", length: "75 min" },
-  "ondemand-cover-crops":  { hidden: true, name: "On-Demand Class: Cover Cropping 101: Why Diversity Matters", price: 2500, kind: "ondemand", length: "60 min" },
-  "ondemand-dahlias":      { hidden: true, name: "On-Demand Class: The Low Down on Dahlias", price: 3000, kind: "ondemand", length: "90 min" },
-  "webinar-pollinator":   { hidden: true, name: "Webinar: Planting a Pollinator Garden in Colorado", price: 2500, kind: "class", date: "2027-04-15", time: "6:00 – 7:00 pm MT (online)" },
+  "ondemand-regenerative": { hidden: true, name: "On-Demand Class: What Is Regenerative Farming and How to Implement It in Your Own Garden", price: 3000, kind: "ondemand", length: "90 min", soldOut: true },
+  "ondemand-compost":      { hidden: true, name: "On-Demand Class: How to Build and Make Compost", price: 3000, kind: "ondemand", length: "75 min", soldOut: true },
+  "ondemand-soil":         { hidden: true, name: "On-Demand Class: How to Amend Soil", price: 3000, kind: "ondemand", length: "75 min", soldOut: true },
+  "ondemand-cover-crops":  { hidden: true, name: "On-Demand Class: Cover Cropping 101: Why Diversity Matters", price: 2500, kind: "ondemand", length: "60 min", soldOut: true },
+  "ondemand-dahlias":      { hidden: true, name: "On-Demand Class: The Low Down on Dahlias", price: 3000, kind: "ondemand", length: "90 min", soldOut: true },
+  "webinar-pollinator":   { hidden: true, name: "Webinar: Planting a Pollinator Garden in Colorado", price: 2500, kind: "class", date: "2027-04-15", time: "6:00 – 7:00 pm MT (online)", soldOut: true },
 };
 
 /* All dates for a recurring schedule. Used by site AND server. */
