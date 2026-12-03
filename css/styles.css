@@ -1108,6 +1108,14 @@ p { margin: 0 0 1em; }
 .ts-avail { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-weight: 600; font-size: 1.02rem; padding-bottom: 8px; cursor: pointer; }
 .ts-avail input { width: 18px; height: 18px; accent-color: var(--green); }
 .ts-status { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 2px 14px; font-family: var(--font-serif); font-style: italic; color: var(--green-soft); }
+.ts-count-wrap { min-width: 0; }
+.ts-sortby { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; font-family: var(--font-display); font-style: normal; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-soft); }
+.ts-sortby select { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--green); padding: 0.45em 0.8em; border-radius: 10px; border: 1.5px solid var(--sage-light); background: var(--cream); }
+@media (max-width: 640px) {
+  .ts-status { flex-wrap: wrap; }
+  .ts-sortby { width: 100%; justify-content: space-between; }
+  .ts-sortby select { flex: 1; max-width: 70%; }
+}
 .ts-clear, .ts-clear-inline { font: inherit; font-style: normal; font-weight: 600; background: none; border: 0; color: var(--coral); text-decoration: underline; cursor: pointer; }
 .ts-empty { text-align: center; padding: 40px 16px; font-family: var(--font-serif); font-size: 1.15rem; color: var(--green-soft); grid-column: 1 / -1; }
 

@@ -170,7 +170,7 @@ exports.handler = async (event) => {
       price_data: {
         currency: CATALOG_SETTINGS.currency,
         unit_amount: product.price, // ← server-side price, never the browser's
-        product_data: { name: clean(itemName, 250), ...(description && { description: clean(description, 300) }) },
+        product_data: { name: clean(itemName, 250), metadata: { catalog_id: raw.id }, ...(description && { description: clean(description, 300) }) },
         ...(product.kind === "subscription" && { recurring: { interval: product.interval, interval_count: product.intervalCount } }),
       },
     });

@@ -12,6 +12,7 @@
 
 const Stripe = require("stripe");
 const cap = require("../event-capacity.js");
+const sales = require("../tuber-sales.js");
 const { CATALOG_SETTINGS } = require("../../../js/catalog.js");
 
 exports.handler = async (event) => {
@@ -37,6 +38,10 @@ exports.handler = async (event) => {
         if (evt.type === "checkout.session.completed") await cap.confirm(event, obj.id, wanted);
         else await cap.releaseHolds(event, obj.id, wanted);
       }
+    }
+    // Count tubers sold, for the "Best selling" sort (never blocks the order)
+    if (evt.type === "checkout.session.completed") {
+      try { await sales.record(event, stripe, obj); } catch (err) { console.error("Sales count error:", err.message); }
     }
     // Flower CSA: end the subscription automatically when the season ends
     if (evt.type === "checkout.session.completed" && obj.mode === "subscription" && obj.subscription) {

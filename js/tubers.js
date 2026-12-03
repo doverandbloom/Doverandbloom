@@ -50,7 +50,7 @@
 
   const tubers = Object.entries(CATALOG)
     .filter(([, p]) => p.group === "tuber")
-    .map(([id, p]) => ({ id, ...p, title: p.name.replace(/^Dahlia tuber: /, "").replace(/ \(bundle of 5\)$/i, ""), photos: p.photos || (p.photo ? [p.photo] : []) }));
+    .map(([id, p], order) => ({ id, order, ...p, title: p.name.replace(/^Dahlia tuber: /, "").replace(/ \(bundle of 5\)$/i, ""), photos: p.photos || (p.photo ? [p.photo] : []) }));
   const forms = [...new Set(tubers.map((t) => t.form).filter(Boolean))].sort();
   tubers.forEach((t) => (t.colors = t.colors || []));
   const colorCount = (c) => tubers.filter((t) => t.colors.includes(c)).length;
@@ -166,7 +166,7 @@
   // ---------- layout ----------
   root.innerHTML = `
     <div class="ts-bar">
-      <button type="button" class="ts-toggle btn btn--ghost btn--small" aria-expanded="false" aria-controls="ts-filters">Filter &amp; sort</button>
+      <button type="button" class="ts-toggle btn btn--ghost btn--small" aria-expanded="false" aria-controls="ts-filters">Filter</button>
       <div class="ts-filters" id="ts-filters">
         <fieldset class="ts-group ts-colors">
           <legend>Color</legend>
@@ -178,19 +178,24 @@
         <label class="ts-group">Price
           <select class="ts-price"><option value="">Any price</option>${PRICES.map((p) => `<option value="${p.id}">${p.label}</option>`).join("")}</select>
         </label>
-        <label class="ts-group">Sort by
-          <select class="ts-sort">
-            <option value="featured">Featured</option>
-            <option value="az">Name, A–Z</option>
-            <option value="za">Name, Z–A</option>
-            <option value="low">Price, low to high</option>
-            <option value="high">Price, high to low</option>
-          </select>
-        </label>
         <label class="ts-avail"><input type="checkbox" class="ts-available"> Available only</label>
       </div>
     </div>
-    <div class="ts-status"><span class="ts-count" aria-live="polite"></span><button type="button" class="ts-clear" hidden>Clear filters</button></div>
+    <div class="ts-status">
+      <span class="ts-count-wrap"><span class="ts-count" aria-live="polite"></span> <button type="button" class="ts-clear" hidden>Clear filters</button></span>
+      <label class="ts-sortby">Sort by
+        <select class="ts-sort">
+          <option value="featured">Featured</option>
+          <option value="best">Best selling</option>
+          <option value="az">Alphabetical, A–Z</option>
+          <option value="za">Alphabetical, Z–A</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="new">Date, new to old</option>
+          <option value="old">Date, old to new</option>
+        </select>
+      </label>
+    </div>
     <nav class="ts-pager" aria-label="Variety pages, top" hidden></nav>
     <div class="ts-grid"></div>
     <nav class="ts-pager" aria-label="Variety pages, bottom" hidden></nav>`;
@@ -202,6 +207,20 @@
   const PER_PAGE = 30;
   // remember the page, so coming back from a variety page lands where you were
   try { state.page = Math.max(1, parseInt(sessionStorage.getItem("db-tuber-page"), 10) || 1); } catch { state.page = 1; }
+  const sortSel = root.querySelector(".ts-sort");
+  try { const s = sessionStorage.getItem("db-tuber-sort"); if (s && sortSel.querySelector(`option[value="${s}"]`)) state.sort = sortSel.value = s; } catch {}
+
+  // best sellers come from our sales count (netlify/lib/tuber-sales.js); until they
+  // arrive, or if they can't be loaded, "Best selling" falls back to the featured order
+  const sales = { ranking: null, asked: false };
+  function loadSales() {
+    if (sales.asked) return;
+    sales.asked = true;
+    fetch("/.netlify/functions/tuber-sales").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (d && Array.isArray(d.ranking)) { sales.ranking = d.ranking; if (state.sort === "best") render(); }
+    }).catch(() => {});
+  }
+  if (state.sort === "best") loadSales();
 
   function filtered() {
     let list = tubers.filter((t) =>
@@ -210,11 +229,21 @@
       (!state.price || PRICES.find((p) => p.id === state.price).test(t.price)) &&
       (!state.available || !t.soldOut));
     const byName = (a, b) => a.title.localeCompare(b.title);
+    // Featured: varieties given a `featured: 1, 2, 3…` number in the catalog first, then mixes,
+    // then what's in stock, then A–Z
+    const feat = (t) => (Number.isFinite(t.featured) ? t.featured : Infinity);
+    const byFeatured = (a, b) => (feat(a) - feat(b) || 0) || (a.form === "Mixed" ? -1 : b.form === "Mixed" ? 1 : 0) || (!!a.soldOut - !!b.soldOut) || byName(a, b);
+    // Date: the `added` date in the catalog, then catalog order (later in the file = newer)
+    const byDate = (a, b) => (a.added || "").localeCompare(b.added || "") || a.order - b.order;
+    const rank = (t) => (sales.ranking ? (sales.ranking.indexOf(t.id) + 1 || Infinity) : Infinity);
     if (state.sort === "az") list.sort(byName);
     else if (state.sort === "za") list.sort((a, b) => byName(b, a));
     else if (state.sort === "low") list.sort((a, b) => a.price - b.price || byName(a, b));
     else if (state.sort === "high") list.sort((a, b) => b.price - a.price || byName(a, b));
-    else list.sort((a, b) => (a.form === "Mixed" ? -1 : b.form === "Mixed" ? 1 : 0) || (!!a.soldOut - !!b.soldOut) || byName(a, b));
+    else if (state.sort === "new") list.sort((a, b) => byDate(b, a));
+    else if (state.sort === "old") list.sort(byDate);
+    else if (state.sort === "best") list.sort((a, b) => (rank(a) - rank(b) || 0) || byFeatured(a, b));
+    else list.sort(byFeatured);
     return list;
   }
 
@@ -250,7 +279,12 @@
   });
   root.querySelector(".ts-form").addEventListener("change", (e) => { state.form = e.target.value; render(true); });
   root.querySelector(".ts-price").addEventListener("change", (e) => { state.price = e.target.value; render(true); });
-  root.querySelector(".ts-sort").addEventListener("change", (e) => { state.sort = e.target.value; render(true); });
+  sortSel.addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    try { sessionStorage.setItem("db-tuber-sort", state.sort); } catch {}
+    if (state.sort === "best") loadSales();
+    render(true);
+  });
   root.querySelector(".ts-available").addEventListener("change", (e) => { state.available = e.target.checked; render(true); });
   function clearAll() {
     state.colors.clear(); state.form = ""; state.price = ""; state.available = false;

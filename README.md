@@ -45,6 +45,11 @@ The Dahlia Tubers section is built from `js/catalog.js` by `js/tubers.js`: a fil
 2. From the site folder run `python3 tools/add-dahlia-photos.py path/to/folder` (needs `pip install Pillow`).
 3. Photos are cropped to centered squares, resized to 1000 × 1000, saved in `images/dahlias/`, and linked as that variety's gallery. Files that don't match a variety are listed so you can rename them. Re-running replaces a variety's gallery.
 
+**Sorting** (the "Sort by" menu above the grid): Featured, Best selling, Alphabetical A–Z / Z–A, Price low–high / high–low, and Date new–old / old–new.
+- *Featured* puts any tuber with `featured: 1`, `featured: 2`, … first, in that order, then mixes, then varieties in stock, then A–Z.
+- *Date* uses each tuber's `added: "YYYY-MM-DD"` (give new tubers today's date), then the order they appear in the catalog.
+- *Best selling* is counted automatically from paid Stripe orders: the webhook adds each order's tubers to a tally in Netlify Blobs (`netlify/lib/tuber-sales.js`), and `/.netlify/functions/tuber-sales` gives the site the order of best sellers (never the numbers). The first few visits also read older Stripe orders so earlier sales count. Varieties that haven't sold follow in Featured order.
+
 Link straight to a variety with `product.html#tuber-<name>`, e.g. `product.html#tuber-thomas-edison`.
 
 ## On-demand video classes
