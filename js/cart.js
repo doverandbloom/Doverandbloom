@@ -277,6 +277,7 @@
         <div class="subtotal"><span>Due today</span><strong class="drawer-total">$0</strong></div>
         <p class="csa-note" hidden></p>
         <p class="hint">Shipping (tubers) and any taxes are calculated at checkout.</p>
+        <label class="check news-optin"><input type="checkbox" class="news-optin-box"><span>Send me farm news, new U-pick and event dates, and tuber drops. Unsubscribe anytime.</span></label>
         <p class="form-error drawer-error" role="alert"></p>
         <button class="btn btn-checkout" type="button">Secure Checkout</button>
         <p class="secure-note">🔒 Payments are processed by Stripe. Your card details are encrypted and never touch our website. <a href="terms.html#purchases">Store policies</a></p>
@@ -363,7 +364,10 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // Only ids, quantities, dates and waiver details are sent. Prices are looked up on the server.
-        body: JSON.stringify({ items: basket.map(({ id, qty, date, waiver, fulfillment, palette }) => ({ id, qty, date, waiver, fulfillment, palette })) }),
+        body: JSON.stringify({
+          items: basket.map(({ id, qty, date, waiver, fulfillment, palette }) => ({ id, qty, date, waiver, fulfillment, palette })),
+          newsletter: drawer.querySelector(".news-optin-box").checked, // left unticked unless the buyer opts in
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 409) availCache = null;

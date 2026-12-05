@@ -134,6 +134,9 @@ exports.handler = async (event) => {
       );
     }
 
+    // dated items with no waiver (e.g. online classes) still go on the staff attendee list
+    if (!product.onSite && product.date && product.kind !== "pickup") metadata[`item_${i + 1}`] = `${raw.id} x${qty} | ${product.date}`;
+
     if (CATALOG_SETTINGS.shipsKinds.includes(product.group)) needsShipping = true;
 
     if (product.kind === "ondemand") {
@@ -202,6 +205,7 @@ exports.handler = async (event) => {
   const firstChargeTs = Math.floor(Date.UTC(...csa.firstDelivery.split("-").map((n, i) => (i === 1 ? n - 1 : +n)), 15) / 1000);
   const deferFirstCharge = isSubscription && firstChargeTs - Date.now() / 1000 > 2 * 86400;
   if (farmVisit) metadata.farm_visit = "yes";
+  if (body.newsletter === true) metadata.newsletter = "yes"; // buyer ticked "Send me farm news"; the webhook adds them to Kit after payment
   const submitMessage = [
     farmVisit && `FARM ADDRESS: ${FARM_ADDRESS}. Check in at the front of the farm.`,
     isSubscription && `FLOWER CSA: Your first charge is on ${prettyDate(csa.firstDelivery)}, the day of your first delivery, and then every billing period until the season ends on ${prettyDate(csa.seasonEnd)}. Your subscription ends automatically after the season. You can cancel any time by emailing us.`,

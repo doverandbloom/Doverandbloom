@@ -91,6 +91,16 @@ To send sign-ups to a different Kit form later, add a `KIT_FORM_ID` variable wit
 
 A hidden spam-trap field quietly drops sign-ups from bots. Until `KIT_API_KEY` is set, the box tells visitors to email you instead.
 
+**Opt-in at checkout:** the basket has an unticked box, "Send me farm news, new U-pick and event dates, and tuber drops." If a buyer ticks it, the order carries `newsletter: yes`, and after payment the Stripe webhook adds their email (and first name) to the same Kit form. Buyers who don't tick it are never added. The Kit code shared by both is `netlify/lib/kit.js`.
+
+## Attendee list (staff)
+**doverandbloom.com/staff-bookings.html** lists who is coming on each date: U-pick, happy hours, Date Night, brunch, events, classes and bulk-bucket pickups. Each event shows its time and guest total, then every booking: name, email, phone, ticket and quantity, who signed the waiver (and whether children are coming), bucket colors, and a box to tick at check-in. Choose *All upcoming dates*, *One day* or *Past dates*, or search by name, email, phone or event. Print it for check-in or download a CSV.
+
+- Same staff password as the waiver page (`WAIVER_ADMIN_PASSWORD`); signing in to one opens both, and each page links to the other.
+- After payment the Stripe webhook saves the booking in Netlify Blobs (store `bookings`). Full refunds stay on the list, crossed out and marked *Refunded*, and don't count toward the guest total. ✉ marks buyers who opted in to the newsletter.
+- Bookings made before the list existed are read from Stripe the first time the page opens. If there are many, the count line says it's still bringing them in; press *Show* again.
+- Code: `netlify/lib/bookings.js`, `netlify/functions/list-bookings.mjs`, `js/bookings-admin.js`.
+
 ## Check-in waivers on the farm iPad
 Guests sign the Terms & Liability Waiver at check-in on **doverandbloom.com/waiver.html**. The page shows sections 1–7 of `terms.html` (so it always matches the current terms), takes a finger signature, saves it, thanks the guest and resets for the next person after 10 seconds. Parents list children under 18 and confirm they're the guardian.
 

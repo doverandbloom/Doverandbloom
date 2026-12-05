@@ -1,5 +1,7 @@
 /* ==========================================================
-   Stripe webhook — keeps spot counts for U-pick and events accurate.
+   Stripe webhook — keeps spot counts for U-pick and events accurate,
+   saves each booking to the staff attendee list, counts tuber sales,
+   and adds buyers who opted in to the Kit newsletter.
 
    Set up in Stripe Dashboard → Developers → Webhooks → Add endpoint:
      URL:    https://YOURDOMAIN/.netlify/functions/stripe-webhook
@@ -13,6 +15,8 @@
 const Stripe = require("stripe");
 const cap = require("../event-capacity.js");
 const sales = require("../tuber-sales.js");
+const bookings = require("../bookings.js");
+const { addToKit } = require("../kit.js");
 const { CATALOG_SETTINGS } = require("../../../js/catalog.js");
 
 exports.handler = async (event) => {
@@ -42,6 +46,13 @@ exports.handler = async (event) => {
     // Count tubers sold, for the "Best selling" sort (never blocks the order)
     if (evt.type === "checkout.session.completed") {
       try { await sales.record(event, stripe, obj); } catch (err) { console.error("Sales count error:", err.message); }
+      // Staff attendee list (staff-bookings.html)
+      try { await bookings.record(event, obj); } catch (err) { console.error("Attendee list error:", err.message); }
+      // Buyer ticked "Send me farm news" in the basket → add them to the Kit newsletter
+      if (obj.metadata?.newsletter === "yes" && obj.customer_details?.email) {
+        const first = String(obj.customer_details.name || "").trim().split(/\s+/)[0];
+        try { await addToKit(obj.customer_details.email, first); } catch (err) { console.error("Newsletter opt-in error:", err.message); }
+      }
     }
     // Flower CSA: end the subscription automatically when the season ends
     if (evt.type === "checkout.session.completed" && obj.mode === "subscription" && obj.subscription) {
@@ -54,6 +65,7 @@ exports.handler = async (event) => {
       const s = sessions.data[0];
       const wanted = cap.decode(s?.metadata?.spots);
       if (s && Object.keys(wanted).length) await cap.cancel(event, s.id, wanted);
+      if (s) { try { await bookings.refunded(event, s); } catch (err) { console.error("Attendee list error:", err.message); } }
     }
   } catch (err) {
     console.error("Webhook handling error:", err.message);
