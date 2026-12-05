@@ -65,6 +65,7 @@
     document.title = title;
     requestAnimationFrame(() => {
       document.title = title; // the preview's page switcher may have renamed the tab meanwhile
+      if (window.DB_TUBER_RETURN && sec && sec.id === "dahlia-tubers") { window.DB_TUBER_RETURN = false; return; } // tubers.js puts the shopper back on the variety they opened
       el ? el.scrollIntoView({ block: "center" }) : window.scrollTo({ top: 0, behavior: "instant" });
     });
   }

@@ -209,6 +209,16 @@
   try { state.page = Math.max(1, parseInt(sessionStorage.getItem("db-tuber-page"), 10) || 1); } catch { state.page = 1; }
   const sortSel = root.querySelector(".ts-sort");
   try { const s = sessionStorage.getItem("db-tuber-sort"); if (s && sortSel.querySelector(`option[value="${s}"]`)) state.sort = sortSel.value = s; } catch {}
+  // …and the filters, so a variety opened from a filtered list is still there on the way back
+  try {
+    const f = JSON.parse(sessionStorage.getItem("db-tuber-filters") || "null");
+    if (f) {
+      (f.colors || []).filter((c) => COLORS[c]).forEach((c) => { state.colors.add(c); const i = root.querySelector(`.ts-colors input[value="${c}"]`); if (i) i.checked = true; });
+      if (forms.includes(f.form)) state.form = root.querySelector(".ts-form").value = f.form;
+      if (PRICES.some((p) => p.id === f.price)) state.price = root.querySelector(".ts-price").value = f.price;
+      state.available = root.querySelector(".ts-available").checked = !!f.available;
+    }
+  } catch {}
 
   // best sellers come from our sales count (netlify/lib/tuber-sales.js); until they
   // arrive, or if they can't be loaded, "Best selling" falls back to the featured order
@@ -217,7 +227,7 @@
     if (sales.asked) return;
     sales.asked = true;
     fetch("/.netlify/functions/tuber-sales").then((r) => (r.ok ? r.json() : null)).then((d) => {
-      if (d && Array.isArray(d.ranking)) { sales.ranking = d.ranking; if (state.sort === "best") render(); }
+      if (d && Array.isArray(d.ranking)) { sales.ranking = d.ranking; if (state.sort === "best") { render(); if (typeof returnToCard === "function" && back) returnToCard(); } }
     }).catch(() => {});
   }
   if (state.sort === "best") loadSales();
@@ -260,7 +270,10 @@
     const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     if (resetPage) state.page = 1;
     state.page = Math.min(Math.max(1, state.page), pages);
-    try { sessionStorage.setItem("db-tuber-page", state.page); } catch {}
+    try {
+      sessionStorage.setItem("db-tuber-page", state.page);
+      sessionStorage.setItem("db-tuber-filters", JSON.stringify({ colors: [...state.colors], form: state.form, price: state.price, available: state.available }));
+    } catch {}
     const start = (state.page - 1) * PER_PAGE, shown = list.slice(start, start + PER_PAGE);
     count.textContent = pages > 1
       ? `Showing ${start + 1}–${start + shown.length} of ${list.length} varieties`
@@ -308,6 +321,46 @@
     const openNow = root.classList.toggle("filters-open");
     toggle.setAttribute("aria-expanded", openNow);
   });
+
+  // ---------- coming back from a variety page ----------
+  // Browsers (Safari especially) often restore the scroll position before this grid is
+  // drawn, so they land somewhere random. Instead we remember which variety was opened
+  // and where it sat on screen, and put it back there, whether the shopper uses the Back
+  // button or the "Shop › Dahlia Tubers" link.
+  const RETURN = "db-tuber-return";
+  grid.addEventListener("click", (e) => {
+    const card = e.target.closest(".ts-card[data-tuber]");
+    if (!card) return;
+    try { sessionStorage.setItem(RETURN, JSON.stringify({ id: card.dataset.tuber, top: Math.round(card.getBoundingClientRect().top), at: Date.now() })); } catch {}
+  });
+  let back = null;
+  try { back = JSON.parse(sessionStorage.getItem(RETURN) || "null"); } catch {}
+  if (!back || !back.id || Date.now() - back.at > 30 * 60e3 || location.hash !== "#dahlia-tubers") back = null;
+  if (back) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.DB_TUBER_RETURN = true; // shop-pages.js: don't jump to the top of the category
+  }
+  const returnToCard = () => {
+    const card = back && grid.querySelector(`.ts-card[data-tuber="${CSS.escape(back.id)}"]`);
+    if (!card) return;
+    const top = Math.max(back.top, 170); // never tucked under the sticky header and category row
+    window.scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + window.scrollY - top), behavior: "instant" });
+  };
+  const finishReturn = () => {
+    back = null;
+    try { sessionStorage.removeItem(RETURN); } catch {}
+    if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+  };
+  if (back) {
+    // place it now, then again once fonts and images have settled the layout
+    requestAnimationFrame(returnToCard);
+    if (document.fonts) document.fonts.ready.then(returnToCard);
+    window.addEventListener("load", () => { returnToCard(); setTimeout(() => { returnToCard(); finishReturn(); }, 400); }, { once: true });
+    // if the shopper starts scrolling, leave them be
+    ["wheel", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, finishReturn, { once: true, passive: true }));
+  }
+  // returning from the browser's page cache: the page is already where they left it
+  window.addEventListener("pageshow", (e) => { if (e.persisted) finishReturn(); });
 
   render();
 })();
