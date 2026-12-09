@@ -10,6 +10,8 @@
   node_bundler = "esbuild"
 
 # Security headers on every page (HTTPS is automatic on Netlify)
+# Google Tag Manager / Analytics hosts are allowed for js/analytics.js (visitor statistics).
+# Tags that inject their own inline code ("Custom HTML") stay blocked on purpose.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -18,7 +20,7 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
 # Keep server code, tools and notes private: the site is published from
 # this folder, so these would otherwise be downloadable.
