@@ -39,7 +39,7 @@
     BA: "Ball, over 3.5 in", MB: "Miniature ball, 2–3.5 in", P: "Pompon, up to 2 in" };
   const ADS_FORM = { FD: "Formal decorative", ID: "Informal decorative", SC: "Semi-cactus", C: "Straight cactus", IC: "Incurved cactus",
     LC: "Laciniated", BA: "Ball", MB: "Miniature ball", P: "Pompon", WL: "Waterlily", AN: "Anemone", CO: "Collarette", S: "Single",
-    MS: "Mignon single", O: "Orchid", NO: "Novelty open", NC: "Novelty closed", ST: "Stellar", PE: "Peony" };
+    MS: "Mignon single", FI: "Fimbriated", O: "Orchid", NO: "Novelty open", NC: "Novelty closed", ST: "Stellar", PE: "Peony" };
   const ADS_COLOR = { W: "White", Y: "Yellow", OR: "Orange", PK: "Pink", DP: "Dark pink", R: "Red", DR: "Dark red", L: "Lavender",
     PR: "Purple", LB: "Light blend", BR: "Bronze", FL: "Flame", DB: "Dark blend", V: "Variegated", BI: "Bicolor" };
   // "BA/MB" → "Ball, over 3.5 in or Miniature ball, 2–3.5 in (BA/MB)"
