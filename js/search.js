@@ -36,7 +36,7 @@
       add(el.querySelector("h3")?.textContent,
         [el.querySelector(".meta")?.textContent, el.querySelector(".desc")?.textContent, el.querySelector(".features")?.textContent, el.querySelector(".price")?.textContent].join(" · "),
         el, clean(section));
-      if (el.dataset.item) out[out.length - 1].url = "product.html#" + el.dataset.item;
+      if (el.dataset.item) out[out.length - 1].url = pageFor(el.dataset.item);
     });
     main.querySelectorAll(".post, .post-feature").forEach((el) => {
       const p = [...el.querySelectorAll("p")].find((x) => !x.querySelector("time"));
@@ -77,7 +77,7 @@
       // dahlia varieties are drawn by js/tubers.js, so index them straight from the catalog
       if (typeof CATALOG !== "undefined") lists.push(Object.entries(CATALOG).filter(([, p]) => p.group === "tuber").map(([id, p]) => ({
         title: p.name.replace(/^Dahlia tuber: /, ""), text: [p.form, (p.colors || []).join(" "), p.colorName, "dahlia tuber", p.soldOut ? "sold out" : ""].filter(Boolean).join(" "),
-        url: "product.html#" + id, kind: "Dahlia Tubers", page: "Shop" })));
+        url: pageFor(id), kind: "Dahlia Tubers", page: "Shop" })));
       const seen = new Set();
       return lists.flat().filter((e) => { const k = e.title + e.url; if (seen.has(k)) return false; seen.add(k); return true; })
         .map((e) => ({ ...e, _t: norm(e.title), _x: norm(e.text + " " + e.kind) }));

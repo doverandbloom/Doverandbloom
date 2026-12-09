@@ -15,7 +15,9 @@
   const prettyDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }); };
 
   // "#upick-jar" on the live site; "#product--upick-jar" in the single-file preview
+  const own = document.body.dataset.pageItem; // a page of its own (dahlia-tuber-….html, u-pick-flowers.html, …)
   function currentId() {
+    if (own) return own;
     const h = decodeURIComponent(location.hash.slice(1));
     if (!h.includes("--")) return h;
     const [view, id] = h.split("--");
@@ -51,7 +53,7 @@
     const art = c.querySelector(".art");
     const p = CATALOG[it.id];
     const price = p ? money(p.price) : c.querySelector(".price")?.textContent || "";
-    return `<a class="pp-mini" href="product.html#${it.id}">
+    return `<a class="pp-mini" href="${pageFor(it.id)}">
       <span class="pp-mini-art ${[...art.classList].filter((x) => x.startsWith("bg-")).join(" ")}">${art.querySelector("svg")?.outerHTML || ""}${p?.soldOut ? '<span class="ts-tag">Sold out</span>' : ""}</span>
       <span class="pp-mini-body"><span class="pp-mini-name">${esc(c.querySelector("h3").textContent)}</span><span class="pp-mini-price">${esc(price)}</span></span>
     </a>`;
@@ -106,6 +108,8 @@
   async function render() {
     const id = currentId();
     if (id === null) return; // another page is showing (preview)
+    // old product.html#… links for items that now have their own page
+    if (!own && pageFor(id) !== `product.html#${id}` && !document.querySelector("[data-view]")) { location.replace(pageFor(id)); return; }
     window.scrollTo({ top: 0, behavior: "instant" });
 
     // ---- dahlia varieties ----
@@ -113,7 +117,7 @@
       const t = window.DB_TUBERS.find(id);
       root.innerHTML = `${crumbs("dahlia-tubers", "Dahlia Tubers", t.title)}<div class="pp-variety">${window.DB_TUBERS.varietyHTML(id)}</div>`;
       window.DB_TUBERS.bindVariety(root, id);
-      document.title = `${t.title} Dahlia Tuber | Dover & Bloom`;
+      if (!own) document.title = `${t.title} Dahlia Tuber | Dover & Bloom`;
       return;
     }
 
@@ -162,7 +166,7 @@
         <h2 class="tv-related-title"><svg aria-hidden="true"><use href="#i-sprig"/></svg>You may also like<svg aria-hidden="true"><use href="#i-sprig"/></svg></h2>
         <div class="tv-related-grid">${related.map(relatedCard).join("")}</div>
       </div>` : ""}`;
-    document.title = `${title} | Dover & Bloom`;
+    if (!own) document.title = `${title} | Dover & Bloom`;
 
     // live "spots left" on the date buttons
     const box = root.querySelector(".pp-dates");
@@ -181,7 +185,7 @@
   }
 
   const crumbs = (secId, secName, title) => `
-    <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="shop.html">Shop</a><span>›</span>${secId === "u-pick" ? "" : `<a href="shop.html#${secId}">${esc(secName)}</a><span>›</span>`}<span aria-current="page">${esc(title)}</span></nav>`; // U-pick has no category page of its own
+    <nav class="pp-crumbs" aria-label="Breadcrumb"><a href="shop.html">Shop</a><span>›</span>${secId === "u-pick" ? "" : `<a href="${sectionPage(secId)}">${esc(secName)}</a><span>›</span>`}<span aria-current="page">${esc(title)}</span></nav>`; // U-pick has no category page of its own
   const notFound = () => `
     <div class="pp-missing"><h1>We couldn't find that item</h1><p>It may have sold out or moved. <a href="shop.html">Browse the shop</a> or <a href="contact.html">ask us</a>.</p></div>`;
 

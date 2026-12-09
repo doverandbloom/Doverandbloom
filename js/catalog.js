@@ -223,6 +223,12 @@ const CATALOG_SETTINGS = {
     pickupTime: "3:00 – 6:00 pm",           // Friday farm pickup for everyone outside the delivery area
   },
   shipsKinds: ["tuber"],                 // CSA asks for an address only when delivery is chosen                // collect a shipping address when these are in the basket
+  // Search-friendly pages: each main offering and every dahlia variety has its own address.
+  // tools/build-seo-pages.js builds these files from shop.html / product.html.
+  pages: {
+    sections: { "events": "farm-events.html", "bulk-buckets": "bulk-flower-buckets.html", "flower-csa": "flower-csa.html", "private-events": "private-events.html", "dahlia-tubers": "dahlia-tubers.html", "u-pick": "u-pick-flowers.html" },
+    products: { "upick-jar": "u-pick-flowers.html", "happyhour-single": "flower-happy-hour.html", "datenight-couple": "flower-date-night.html", "brunch-blooms": "brunch-and-blooms.html" },
+  },
 };
 
 const CATALOG = {
@@ -434,4 +440,13 @@ function bulkPickupDates(item) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { CATALOG, CATALOG_SETTINGS, seriesDates, isValidSeriesDate, upickDates, bulkPickupDates };
+/* Where an item or shop category lives: its own page when it has one, otherwise the shared pages */
+function pageFor(id) {
+  const P = CATALOG_SETTINGS.pages;
+  if (P.products[id]) return P.products[id];
+  if (CATALOG[id] && CATALOG[id].group === "tuber" && !CATALOG[id].hidden) return `dahlia-${id}.html`;
+  return `product.html#${id}`;
+}
+const sectionPage = (secId) => CATALOG_SETTINGS.pages.sections[secId] || `shop.html#${secId}`;
+
+if (typeof module !== "undefined") module.exports = { CATALOG, CATALOG_SETTINGS, seriesDates, isValidSeriesDate, upickDates, bulkPickupDates, pageFor, sectionPage };

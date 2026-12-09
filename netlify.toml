@@ -1,6 +1,9 @@
 # Netlify configuration for Dover & Bloom
 [build]
   publish = "."
+  # Rebuilds the variety and offering pages and sitemap.xml from js/catalog.js
+  # (adds new tubers, drops past event dates). Needs no packages.
+  command = "node tools/build-seo-pages.js"
   functions = "netlify/functions"
 
 [functions]

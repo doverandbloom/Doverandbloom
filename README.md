@@ -119,3 +119,19 @@ Messages are collected by Netlify Forms. In Netlify → Forms → `contact` → 
 - Print a paper (or tablet) copy of the waiver for **every adult to sign at check-in**.
 - Spots for U-pick and limited events are held for 30 minutes while someone pays, confirmed after payment, and released if checkout is abandoned or fully refunded. Plus-One tickets count as 2. Handle refunds in Stripe so the counts stay right.
 - To see who is coming: in Stripe Dashboard → Payments, each ticket payment shows the event, date, ticket count and waiver signer.
+
+## Search-friendly pages (SEO)
+
+Each main offering and every dahlia variety has its own address, so Google can list them separately:
+
+| Page | Built from |
+|---|---|
+| `dahlia-tubers.html`, `flower-csa.html`, `bulk-flower-buckets.html`, `private-events.html`, `farm-events.html` | that category of `shop.html` |
+| `u-pick-flowers.html`, `flower-happy-hour.html`, `flower-date-night.html`, `brunch-and-blooms.html` | `product.html` + the Shop card |
+| `dahlia-tuber-<variety>.html` (one per tuber) | `product.html` + `js/catalog.js` |
+
+`tools/build-seo-pages.js` writes these files and `sitemap.xml`, each with its own title, description, canonical
+address, social preview and structured data (products, prices, availability and event dates). Netlify runs it on
+every deploy; run `node tools/build-seo-pages.js` locally after editing the catalog, `shop.html` or `product.html`.
+Don't edit the generated files by hand. Old `shop.html#…` and `product.html#…` links forward to the new pages.
+The page map lives in `CATALOG_SETTINGS.pages`; `pageFor(id)` and `sectionPage(id)` give an item's address.

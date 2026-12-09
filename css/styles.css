@@ -392,6 +392,9 @@ p { margin: 0 0 1em; }
   margin-bottom: 32px;
 }
 .shop-section-head p { max-width: 60ch; margin: 0; color: var(--green-soft); }
+.shop-section-head h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); } /* category pages: same look as the shop's h2 */
+.ts-static { columns: 3 220px; margin: 0 0 24px; padding-left: 1.1em; }
+.pp-static .pp-list { margin-bottom: 16px; }
 
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
 .product {

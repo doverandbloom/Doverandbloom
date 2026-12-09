@@ -2,7 +2,7 @@
    Dover & Bloom — dahlia tuber shop
    • Grid of variety cards with filters (color, dahlia type, price,
      availability) and sorting.
-   • Each card links to the variety's own page (product.html#tuber-…):
+   • Each card links to the variety's own page (dahlia-tuber-….html):
      photo gallery, price, availability, details, FAQs, related varieties.
    Everything is read from js/catalog.js (group: "tuber").
    ========================================================== */
@@ -57,7 +57,7 @@
   const main = (t) => t.colors[0];
 
   const state = { colors: new Set(), form: "", price: "", available: false, sort: "featured" };
-  const pageURL = (t) => `product.html#${t.id}`;
+  const pageURL = (t) => pageFor(t.id);
 
   const thumbHTML = (t, cls = "") => t.photos.length
     ? `<img src="${esc(t.photos[0])}" alt="${esc(t.title)} dahlia" loading="lazy" class="${cls}">`
@@ -335,7 +335,7 @@
   });
   let back = null;
   try { back = JSON.parse(sessionStorage.getItem(RETURN) || "null"); } catch {}
-  if (!back || !back.id || Date.now() - back.at > 30 * 60e3 || location.hash !== "#dahlia-tubers") back = null;
+  if (!back || !back.id || Date.now() - back.at > 30 * 60e3 || !(document.body.dataset.section === "dahlia-tubers" || location.hash === "#dahlia-tubers")) back = null;
   if (back) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.DB_TUBER_RETURN = true; // shop-pages.js: don't jump to the top of the category
