@@ -22,7 +22,7 @@
   // Overview tiles, built from each category's own heading, intro and first picture
   overview.innerHTML = `<div class="shop-cats">${sections.map((sec) => {
     const art = sec.querySelector(".art");
-    const intro = sec.querySelector(".shop-section-head p")?.textContent || "";
+    const intro = sec.querySelector(".shop-section-head p:not(.eyebrow)")?.textContent || "";
     const blurb = intro.split(/(?<=\.)\s/)[0];
     const count = sec.querySelectorAll("article.product").length;
     const icon = sec.id === "dahlia-tubers" ? '<svg viewBox="0 0 100 100"><use href="#i-dahlia"/></svg>' : art?.querySelector("svg")?.outerHTML || "";
