@@ -513,6 +513,8 @@ p { margin: 0 0 1em; }
   display: grid; place-items: center; border: 1px solid var(--line);
 }
 .person .portrait svg { width: 50%; }
+.person .portrait--photo { overflow: hidden; }
+.person .portrait--photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .person h3 { margin-bottom: 2px; }
 .person .role { font-family: var(--font-serif); font-style: italic; color: var(--coral); font-size: 1.12rem; margin-bottom: 10px; }
 .person p { color: var(--green-soft); font-size: 1.04rem; margin: 0; }
