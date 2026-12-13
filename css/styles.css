@@ -406,6 +406,9 @@ p { margin: 0 0 1em; }
 }
 .product .art { aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; }
 .product .art svg { width: 44%; height: 60%; }
+/* a real photo instead of an illustration: fills the picture area */
+.art--photo, .pp-art:has(> img), .pp-mini-art:has(> img), .shop-cat-art:has(> img) { overflow: hidden; }
+.art--photo > img, .pp-art > img, .pp-mini-art > img, .shop-cat-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .badge {
   position: absolute; top: 12px; left: 12px;
   background: var(--paper); color: var(--green);

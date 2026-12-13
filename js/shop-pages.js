@@ -25,7 +25,7 @@
     const intro = sec.querySelector(".shop-section-head p:not(.eyebrow)")?.textContent || "";
     const blurb = intro.split(/(?<=\.)\s/)[0];
     const count = sec.querySelectorAll("article.product").length;
-    const icon = sec.id === "dahlia-tubers" ? '<svg viewBox="0 0 100 100"><use href="#i-dahlia"/></svg>' : art?.querySelector("svg")?.outerHTML || "";
+    const icon = sec.id === "dahlia-tubers" ? '<svg viewBox="0 0 100 100"><use href="#i-dahlia"/></svg>' : art?.querySelector("img, svg")?.outerHTML || "";
     const bg = sec.id === "dahlia-tubers" ? "bg-coral" : [...(art?.classList || [])].filter((c) => c.startsWith("bg-")).join(" ");
     return `<a class="shop-cat" href="${sectionPage(sec.id)}">
       <span class="shop-cat-art ${bg}">${icon}</span>

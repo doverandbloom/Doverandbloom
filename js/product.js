@@ -54,7 +54,7 @@
     const p = CATALOG[it.id];
     const price = p ? money(p.price) : c.querySelector(".price")?.textContent || "";
     return `<a class="pp-mini" href="${pageFor(it.id)}">
-      <span class="pp-mini-art ${[...art.classList].filter((x) => x.startsWith("bg-")).join(" ")}">${art.querySelector("svg")?.outerHTML || ""}${p?.soldOut ? '<span class="ts-tag">Sold out</span>' : ""}</span>
+      <span class="pp-mini-art ${[...art.classList].filter((x) => x.startsWith("bg-")).join(" ")}">${art.querySelector("img, svg")?.outerHTML || ""}${p?.soldOut ? '<span class="ts-tag">Sold out</span>' : ""}</span>
       <span class="pp-mini-body"><span class="pp-mini-name">${esc(c.querySelector("h3").textContent)}</span><span class="pp-mini-price">${esc(price)}</span></span>
     </a>`;
   }
@@ -144,7 +144,7 @@
       <div class="tv-layout pp-layout">
         <div class="tv-gallery">
           <div class="tv-main pp-art ${artClasses}">
-            ${art.querySelector("svg")?.outerHTML || ""}
+            ${art.querySelector("img, svg")?.outerHTML || ""}
             ${[...art.querySelectorAll(".badge, .date-chip")].map((b) => b.outerHTML).join("")}
             ${p?.soldOut ? '<span class="badge badge--sold">Sold out</span>' : ""}
           </div>
