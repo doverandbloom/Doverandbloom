@@ -22,7 +22,7 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://doverandbloom.com";
-const { CATALOG, CATALOG_SETTINGS: S, seriesDates, pageFor, sectionPage } = require(path.join(ROOT, "js/catalog.js"));
+const { CATALOG, CATALOG_SETTINGS: S, seriesDates, pageFor, sectionPage, offLabel } = require(path.join(ROOT, "js/catalog.js"));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const today = new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -32,7 +32,7 @@ const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", 
 const DEFAULT_IMAGE = `${SITE}/images/andrea-michael.webp`;
 const FARM = { "@type": "Place", name: "Dover & Bloom", address: { "@type": "PostalAddress", addressLocality: "Lakewood", addressRegion: "CO", postalCode: "80226", addressCountry: "US" } };
 const ORG = { "@type": "Organization", name: "Dover & Bloom", url: `${SITE}/` };
-const availability = (p) => `https://schema.org/${p.soldOut ? "SoldOut" : "InStock"}`;
+const availability = (p) => `https://schema.org/${!p.soldOut ? "InStock" : offLabel(p) === "Sold out" ? "SoldOut" : "OutOfStock"}`;
 
 const shopHTML = read("shop.html");
 const productHTML = read("product.html");
@@ -150,7 +150,7 @@ function offeringPage(id, cfg) {
         <nav class="pp-crumbs" aria-label="Breadcrumb">${trail.map(([n, f], i) => (i === trail.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${f}">${esc(n)}</a><span>›</span>`)).join("")}</nav>
         <div class="pp-static">
           <h1>${esc(cfg.heading)}</h1>
-          <p class="tv-price">${money(p.price)}${p.soldOut ? " · Sold out for now" : ""}</p>
+          <p class="tv-price">${money(p.price)}${p.soldOut ? ` · ${offLabel(p)}` : ""}</p>
           ${c.meta ? `<p class="pp-meta">${c.meta}</p>` : ""}
           ${c.desc ? `<p class="tv-desc">${c.desc}</p>` : ""}
           ${c.features}

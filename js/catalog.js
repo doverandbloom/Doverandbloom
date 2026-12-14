@@ -363,7 +363,7 @@ const CATALOG = {
   "happyhour-single":   { name: "Flower Happy Hour (1 person)",        price: 6500,  kind: "series", series: "happyhour", onSite: true, spots: 1, soldOut: true },
   "happyhour-plus-one": { name: "Flower Happy Hour Plus-One (2 people)", price: 11000, kind: "series", series: "happyhour", onSite: true, spots: 2, soldOut: true },
   "datenight-couple":   { name: "Friday Flower Date Night (per couple)",  price: 11000, kind: "series", series: "datenight", onSite: true, spots: 2, unit: "couple", soldOut: true },
-  "bouquet-class":      { hidden: true, name: "Bouquet Making Class",                     price: 9500,  kind: "series", series: "bouquet",   onSite: true, spots: 1, soldOut: true },
+  "bouquet-class":      { name: "Bouquet Making Class",                     price: 9500,  kind: "series", series: "bouquet",   onSite: true, spots: 1, soldOut: true },
   "suncatcher-class":   { hidden: true, name: "DIY Suncatcher Class",                     price: 6500,  kind: "series", series: "suncatcher", onSite: true, spots: 1, soldOut: true },
   "pumpkin-class":      { hidden: true, name: "Pumpkin Decorating Class",                 price: 7500,  kind: "series", series: "pumpkin",   onSite: true, spots: 1, soldOut: true },
   "wreath-class":       { hidden: true, name: "Wreath Making Class",                      price: 9500,  kind: "series", series: "wreath",    onSite: true, spots: 1, soldOut: true },
@@ -383,7 +383,7 @@ const CATALOG = {
   "bulk-diy-event": { name: "DIY Event Package (5 buckets)",              price: 42500, kind: "pickup", palette: true, soldOut: true },
 
   // ---------- Events ----------
-  "event-pollinator-week": { name: "Pollinator Week Open Farm",      price: 500,   kind: "series", series: "pollinatorweek", onSite: true, spots: 1, soldOut: true },
+  "event-pollinator-week": { hidden: true, name: "Pollinator Week Open Farm",      price: 500,   kind: "series", series: "pollinatorweek", onSite: true, spots: 1, soldOut: true },
   "event-dahlia-days":     { name: "Dahlia Days",                    price: 1000,  kind: "series", series: "dahliadays",     onSite: true, spots: 1, soldOut: true },
   "event-field-supper":    { name: "Long-Table Supper in the Field", price: 12500, kind: "series", series: "fieldsupper",    onSite: true, spots: 1, adultsOnly: true, soldOut: true },
 
@@ -455,6 +455,10 @@ function bulkPickupDates(item) {
 }
 
 /* Where an item or shop category lives: its own page when it has one, otherwise the shared pages */
+// What a closed item says: dahlia tubers read "Sold out"; everything else reads "Coming soon"
+// (set offLabel on an item to override).
+function offLabel(p) { return (p && p.offLabel) || (p && p.group === "tuber" ? "Sold out" : "Coming soon"); }
+
 function pageFor(id) {
   const P = CATALOG_SETTINGS.pages;
   if (P.products[id]) return P.products[id];
@@ -463,4 +467,4 @@ function pageFor(id) {
 }
 const sectionPage = (secId) => CATALOG_SETTINGS.pages.sections[secId] || `shop.html#${secId}`;
 
-if (typeof module !== "undefined") module.exports = { CATALOG, CATALOG_SETTINGS, seriesDates, isValidSeriesDate, upickDates, bulkPickupDates, pageFor, sectionPage };
+if (typeof module !== "undefined") module.exports = { CATALOG, CATALOG_SETTINGS, seriesDates, isValidSeriesDate, upickDates, bulkPickupDates, pageFor, sectionPage, offLabel };

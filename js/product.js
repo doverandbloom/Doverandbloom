@@ -54,7 +54,7 @@
     const p = CATALOG[it.id];
     const price = p ? money(p.price) : c.querySelector(".price")?.textContent || "";
     return `<a class="pp-mini" href="${pageFor(it.id)}">
-      <span class="pp-mini-art ${[...art.classList].filter((x) => x.startsWith("bg-")).join(" ")}">${art.querySelector("img, svg")?.outerHTML || ""}${p?.soldOut ? '<span class="ts-tag">Sold out</span>' : ""}</span>
+      <span class="pp-mini-art ${[...art.classList].filter((x) => x.startsWith("bg-")).join(" ")}">${art.querySelector("img, svg")?.outerHTML || ""}${p?.soldOut ? `<span class="ts-tag">${offLabel(p)}</span>` : ""}</span>
       <span class="pp-mini-body"><span class="pp-mini-name">${esc(c.querySelector("h3").textContent)}</span><span class="pp-mini-price">${esc(price)}</span></span>
     </a>`;
   }
@@ -66,7 +66,7 @@
     const sched = S.schedules[p.series];
     const dates = seriesDates(p.series).filter((d) => d >= today);
     if (!dates.length) return `<p class="pp-note">All dates for this season have passed.</p>`;
-    if (p.soldOut) return `<p class="pp-note">This one is sold out for now. Join our newsletter to hear when new dates open.</p>`;
+    if (p.soldOut) return offLabel(p) === "Sold out" ? `<p class="pp-note">This one is sold out for now. Join our newsletter to hear when new dates open.</p>` : `<p class="pp-note">Dates are coming soon. Join our newsletter to hear when tickets open.</p>`;
     return `<h3 class="tv-h">Upcoming dates</h3>
       <p class="pp-note">${esc(sched.time)}${sched.capacity ? ` · limited to ${sched.capacity} ${p.series === "upick" ? "tickets" : "people"} per date` : ""}. Choose a date to book.</p>
       <div class="pp-dates" data-series="${p.series}">${dates.map((d) => `<button type="button" class="pp-date" data-product="${esc(id)}" data-date="${d}"><b>${prettyDate(d)}</b><span class="pp-left"></span></button>`).join("")}</div>`;
@@ -96,7 +96,7 @@
   function actionHTML(it, p) {
     const foot = it.card.querySelector(".foot");
     const btn = foot?.querySelector("button, a");
-    if (p?.soldOut) return `<button type="button" class="tv-status" disabled>Sold out</button>`;
+    if (p?.soldOut) return `<button type="button" class="tv-status" disabled>${offLabel(p)}</button>`;
     if (!btn) return "";
     if (btn.disabled) return `<button type="button" class="tv-status" disabled>${esc(btn.textContent.trim())}</button>`; // e.g. "Coming soon"
     const label = btn.textContent.trim();
@@ -146,7 +146,7 @@
           <div class="tv-main pp-art ${artClasses}">
             ${art.querySelector("img, svg")?.outerHTML || ""}
             ${[...art.querySelectorAll(".badge, .date-chip")].map((b) => b.outerHTML).join("")}
-            ${p?.soldOut ? '<span class="badge badge--sold">Sold out</span>' : ""}
+            ${p?.soldOut ? `<span class="badge badge--sold">${offLabel(p)}</span>` : ""}
           </div>
         </div>
         <div class="tv-info">

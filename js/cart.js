@@ -44,11 +44,11 @@
     const priceEl = card?.querySelector(".price");
     if (priceEl) priceEl.innerHTML = money(p.price) + (p.kind === "subscription" ? ` <small>/ ${esc(p.per)}</small>` : "");
     if (p.soldOut) {
-      btn.disabled = true; btn.textContent = "Sold out"; btn.classList.add("btn--ghost");
+      btn.disabled = true; btn.textContent = offLabel(p); btn.classList.add("btn--ghost");
       if (card && !card.classList.contains("is-sold-out")) {
         card.classList.add("is-sold-out");
         const spot = card.querySelector(".tuber-thumb, .art");
-        if (spot) spot.insertAdjacentHTML("beforeend", '<span class="badge badge--sold">Sold out</span>');
+        if (spot) { spot.querySelectorAll(".badge:not(.badge--sold)").forEach((x) => x.remove()); spot.insertAdjacentHTML("beforeend", `<span class="badge badge--sold">${offLabel(p)}</span>`); }
       }
     }
   });
@@ -387,7 +387,7 @@
     if (!btn || btn.disabled) return;
     const p = CATALOG[btn.dataset.product];
     if (!p) return;
-    if (p.soldOut) { showToast(`${p.name} is sold out for now`); return; }
+    if (p.soldOut) { showToast(offLabel(p) === "Sold out" ? `${p.name} is sold out for now` : `${p.name} is coming soon`); return; }
     if (needsBooking(p) || p.kind === "class") openBooking(btn.dataset.product, btn.dataset.date);
     else {
       // a quantity dropdown next to the button (e.g. dahlia tuber pages)
@@ -426,15 +426,16 @@
     let cur = "";
     box.innerHTML = rows.map(({ k, d }) => {
       const off = CATALOG[bookId(k)]?.soldOut;
+      const offText = off ? offLabel(CATALOG[bookId(k)]) : "Sold out";
       const n = off ? 0 : avail && avail[k] ? avail[k][d] : null;
       const sold = n != null && n <= 0;
-      const spots = n == null ? "" : sold ? "Sold out" : n <= 5 ? `Only ${n} left` : `${n} spots left`;
+      const spots = n == null ? "" : sold ? offText : n <= 5 ? `Only ${n} left` : `${n} spots left`;
       const head = month(d) !== cur ? `<h4 class="sched-month">${(cur = month(d))}</h4>` : "";
       return `${head}<div class="sched-row${sold ? " sold" : ""}${n != null && n <= 5 && !sold ? " low" : ""}" data-s="${k}">
         <span class="sched-date">${fmt(d)}</span>
         <span class="sched-name">${SCH[k].name}<small>${SCH[k].time}</small></span>
         <span class="sched-spots">${spots}</span>
-        <button type="button" class="btn btn--small${sold ? " btn--ghost" : ""}" data-product="${bookId(k)}" data-date="${d}" ${sold ? "disabled" : ""}>${sold ? "Full" : "Book"}</button>
+        <button type="button" class="btn btn--small${sold ? " btn--ghost" : ""}" data-product="${bookId(k)}" data-date="${d}" ${sold ? "disabled" : ""}>${sold ? (offText !== "Sold out" ? "Soon" : "Full") : "Book"}</button>
       </div>`;
     }).join("");
   };
@@ -458,10 +459,10 @@
         <select id="${selId}">${days.map((d) => {
           const n = left(d);
           const sold = n != null && n <= 0;
-          const note = n == null ? SCH[k].time : sold ? "Sold out" : n <= 5 ? `Only ${n} left` : `${n} of ${SCH[k].capacity} spots left`;
+          const note = n == null ? SCH[k].time : sold ? (CATALOG[id]?.soldOut ? offLabel(CATALOG[id]) : "Sold out") : n <= 5 ? `Only ${n} left` : `${n} of ${SCH[k].capacity} spots left`;
           return `<option value="${d}"${sold ? " disabled" : ""}${d === chosen ? " selected" : ""}>${fmt(d)} · ${note}</option>`;
         }).join("")}</select>
-        <button type="button" class="btn" data-product="${id}" data-date="${chosen || ""}"${chosen ? "" : " disabled"}>${chosen ? "Book this day" : "Sold out"}</button>
+        <button type="button" class="btn" data-product="${id}" data-date="${chosen || ""}"${chosen ? "" : " disabled"}>${chosen ? "Book this day" : (CATALOG[id]?.soldOut ? offLabel(CATALOG[id]) : "Sold out")}</button>
       </div>
       <p class="date-pick-note">${esc(SCH[k].time)} · ${days.length} days left this season${avail ? "" : " · checking spots…"}</p>`;
     const sel = box.querySelector("select"), btn = box.querySelector("button");
