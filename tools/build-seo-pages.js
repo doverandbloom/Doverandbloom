@@ -30,7 +30,7 @@ const text = (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/&nbs
 const money = (c) => `$${(c / 100).toFixed(c % 100 ? 2 : 0)}`;
 const clip = (s, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:·–-]\s*$/, "") + "…");
 const DEFAULT_IMAGE = `${SITE}/images/andrea-michael.webp`;
-const FARM = { "@type": "Place", name: "Dover & Bloom", address: { "@type": "PostalAddress", addressLocality: "Lakewood", addressRegion: "CO", postalCode: "80226", addressCountry: "US" } };
+const FARM = { "@type": "Place", name: "Dover & Bloom", address: { "@type": "PostalAddress", addressLocality: "Lakewood", addressRegion: "CO", postalCode: "80215", addressCountry: "US" } };
 const ORG = { "@type": "Organization", name: "Dover & Bloom", url: `${SITE}/` };
 const availability = (p) => `https://schema.org/${!p.soldOut ? "InStock" : offLabel(p) === "Sold out" ? "SoldOut" : "OutOfStock"}`;
 

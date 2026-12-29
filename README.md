@@ -67,7 +67,7 @@ Customers buy a class once, then stream or download it from their order confirma
 Anyone who has the share link itself could pass it on, so for stronger protection use Vimeo's domain-level privacy or a course platform.
 
 ## Farm address
-The street address (2055 Dover Street, Lakewood, CO 80226) is kept out of the public pages. Customers whose order brings them to the farm (tickets, in-person classes, bulk bucket pickup or Flower CSA farm pickup) see it:
+The street address (2055 Dover Street, Lakewood, CO 80215) is kept out of the public pages. Customers whose order brings them to the farm (tickets, in-person classes, bulk bucket pickup or Flower CSA farm pickup) see it:
 - at the top of Stripe's payment page,
 - in each item's description on their payment,
 - on the order confirmation page, with an "Open in Google Maps" button, once Stripe confirms payment.
